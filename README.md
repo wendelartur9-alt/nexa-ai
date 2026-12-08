@@ -30,7 +30,7 @@ nexa-ai/
     └── icon.svg
 ```
 
-Os ícones PNG de 192×192 e 512×512 já estão incluídos, assim como uma versão SVG vetorial.
+O ícone vetorial SVG está incluído na pasta `icons/`.
 
 ## Testar localmente
 
@@ -44,7 +44,7 @@ Abra `http://localhost:8000`.
 
 ## Publicar no GitHub Pages
 
-1. Crie um repositório público chamado `nexa-ai-chatgpt`.
+1. Crie um repositório público chamado `nexa-ai`.
 2. Envie todos os arquivos e pastas desta pasta para a raiz do repositório.
 3. No GitHub, abra **Settings → Pages**.
 4. Em **Build and deployment**, escolha **Deploy from a branch**.
@@ -85,5 +85,4 @@ O GitHub Pages hospeda arquivos estáticos e não executa o endpoint `/api/chat`
 
 - As respostas são regras demonstrativas, não IA real.
 - Histórico fica no armazenamento local do navegador/dispositivo; não sincroniza entre aparelhos.
-- O ícone PNG de 192 e 512 deve ser gerado para máxima compatibilidade de instalação em alguns navegadores.
 - Não foi conectado a backend nem publicado automaticamente.

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="Nexa AI — seu espaço inteligente para ideias, estudos e criação.">
+  <title>Nexa AI — Seu espaço inteligente</title>
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <div class="brand-row">
+        <div class="brand-mark"><span>N</span><i></i></div>
+        <div class="brand-copy"><strong>Nexa<span>AI</span></strong><small>INTELLIGENCE STUDIO</small></div>
+        <button class="icon-btn mobile-only" id="closeSidebar" aria-label="Fechar menu">✕</button>
+      </div>
+      <button class="new-chat" id="newChat"><span class="plus">＋</span> Nova conversa <kbd>⌘ K</kbd></button>
+      <div class="sidebar-label">ESPAÇO DE TRABALHO</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="chat"><span class="nav-icon">✧</span> Assistente <span class="nav-dot"></span></button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span> Biblioteca</button>
+        <button class="nav-item" data-view="explore"><span class="nav-icon">⌘</span> Explorar ideias</button>
+      </nav>
+      <div class="history-head"><span class="sidebar-label">RECENTES</span><button class="tiny-icon" id="searchToggle" aria-label="Pesquisar conversas">⌕</button></div>
+      <input class="history-search hidden" id="historySearch" placeholder="Buscar conversas..." aria-label="Buscar conversas">
+      <div class="history-list" id="historyList"></div>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><div class="plan-orb">✦</div><div><strong>Modo demonstração</strong><small>Experimente o Nexa AI</small></div><span class="live-dot"></span></div>
+        <button class="profile-row" id="settingsButton"><div class="avatar">W</div><div class="profile-info"><strong>Seu espaço</strong><small>Configurações</small></div><span class="more">•••</span></button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="top-left"><button class="icon-btn menu-trigger" id="openSidebar" aria-label="Abrir menu">☰</button><div class="breadcrumb"><span>Nexa AI</span><b>/</b><strong id="topTitle">Assistente</strong></div></div>
+        <div class="top-actions"><button class="icon-btn chat-action hidden" id="exportButton" aria-label="Exportar conversa" title="Exportar conversa">↓</button><button class="icon-btn chat-action hidden" id="clearConversationButton" aria-label="Limpar conversa" title="Limpar conversa">⌫</button><div class="mode-pill"><i></i> <span>DEMO</span></div><button class="icon-btn" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">☼</button><button class="install-btn hidden" id="installButton">↓ Instalar</button></div>
+      </header>
+      <section class="content" id="content">
+        <section class="welcome" id="welcome">
+          <div class="welcome-kicker"><span class="sparkle">✧</span> UM NOVO JEITO DE PENSAR</div>
+          <h1>Ideias extraordinárias<br><span>começam aqui.</span></h1>
+          <p class="welcome-sub">Seu espaço para explorar possibilidades, resolver problemas<br class="desktop-break"> e transformar pensamentos em realidade.</p>
+          <div class="prompt-grid">
+            <button class="prompt-card" data-prompt="Crie um plano para desenvolver meu primeiro site profissional."><span class="prompt-icon purple">⌘</span><strong>Construir algo</strong><small>Transforme uma ideia em projeto</small><span class="card-arrow">↗</span></button>
+            <button class="prompt-card" data-prompt="Explique JavaScript para alguém que está começando a programar."><span class="prompt-icon blue">⌁</span><strong>Aprender algo novo</strong><small>Entenda conceitos passo a passo</small><span class="card-arrow">↗</span></button>
+            <button class="prompt-card" data-prompt="Me ajude a organizar minhas tarefas e prioridades desta semana."><span class="prompt-icon pink">✳</span><strong>Organizar ideias</strong><small>Encontre clareza e direção</small><span class="card-arrow">↗</span></button>
+            <button class="prompt-card" data-prompt="Revise este código e sugira melhorias de qualidade e segurança."><span class="prompt-icon green">⌘</span><strong>Resolver desafios</strong><small>Analise problemas com cuidado</small><span class="card-arrow">↗</span></button>
+          </div>
+          <div class="welcome-foot"><span class="tiny-spark">✦</span> O que vamos criar hoje?</div>
+        </section>
+        <section class="chat-view hidden" id="chatView"><div class="messages" id="messages" aria-live="polite"></div></section>
+        <section class="utility-view hidden" id="utilityView"></section>
+      </section>
+      <footer class="composer-wrap" id="composerWrap">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="Pergunte qualquer coisa ao Nexa..." aria-label="Escreva sua mensagem"></textarea>
+          <div class="composer-tools"><div class="composer-hint"><span class="sparkle-small">✧</span> Nexa pode cometer erros. Confira informações importantes.</div><div class="composer-actions"><button type="button" class="tool-btn" id="clearButton" title="Limpar campo" aria-label="Limpar campo">⌫</button><button type="submit" class="send-btn" id="sendButton" aria-label="Enviar mensagem"><span>Enviar</span><b>↑</b></button></div></div>
+        </form>
+        <div class="footer-note">NEXA AI <span>•</span> UM ESPAÇO PARA IR ALÉM</div>
+      </footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <dialog class="settings-dialog" id="settingsDialog"><div class="dialog-head"><div><span class="eyebrow">PERSONALIZE</span><h2>Configurações</h2></div><button class="icon-btn" id="closeSettings" aria-label="Fechar">✕</button></div><div class="setting-row"><div><strong>Aparência</strong><small>Escolha o visual do Nexa</small></div><select id="themeSelect"><option value="dark">Escuro</option><option value="light">Claro</option></select></div><div class="setting-row"><div><strong>Modo de resposta</strong><small>Experiência local demonstrativa</small></div><span class="status-tag">DEMO</span></div><div class="setting-row"><div><strong>Privacidade</strong><small>Conversas ficam salvas neste navegador</small></div><span class="status-tag">LOCAL</span></div><div class="dialog-foot">Nexa AI · Versão 1.0.0</div></dialog>
+  <script src="./script.js" defer></script>
+</body>
+</html>

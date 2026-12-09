@@ -86,3 +86,11 @@ O GitHub Pages hospeda arquivos estáticos e não executa o endpoint `/api/chat`
 - As respostas são regras demonstrativas, não IA real.
 - Histórico fica no armazenamento local do navegador/dispositivo; não sincroniza entre aparelhos.
 - Não foi conectado a backend nem publicado automaticamente.
+
+## Projeto Nexa AI — evolução para assistente de voz
+
+O plano de evolução para a experiência JARVIS está documentado em [JARVIS-ROADMAP.md](./JARVIS-ROADMAP.md).
+
+**Estado atual:** esta versão ainda é uma demonstração web/PWA com entrada por texto e respostas locais por regras. Não é um APK e ainda não possui ativação por voz “ok Artur”, sobreposição global, controle de outros aplicativos, cliente desktop ou IA generativa conectada.
+
+A versão web/PWA pode ser instalada em dispositivos compatíveis, mas uma sobreposição sobre outros aplicativos e o controle do sistema exigem aplicativos nativos e permissões específicas. Essas capacidades serão implementadas por etapas, sem prometer acesso irrestrito ao dispositivo.

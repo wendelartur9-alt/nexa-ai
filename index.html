@@ -57,6 +57,11 @@
         <section class="utility-view hidden" id="utilityView"></section>
       </section>
       <footer class="composer-wrap" id="composerWrap">
+        <section class="voice-console" aria-label="Assistente por voz">
+          <div class="voice-orb" aria-hidden="true">♫</div>
+          <div class="voice-copy"><strong>Comando de voz · Nexa</strong><small id="voiceStatus" role="status" aria-live="polite">Escuta desligada. Toque em “Ativar escuta” para começar.</small></div>
+          <div class="voice-actions"><button type="button" class="voice-start" id="voiceStart">Ativar escuta</button><button type="button" id="voiceStop" disabled>Desligar</button></div>
+        </section>
         <form class="composer" id="chatForm">
           <textarea id="messageInput" rows="1" placeholder="Pergunte qualquer coisa ao Nexa..." aria-label="Escreva sua mensagem"></textarea>
           <div class="composer-tools"><div class="composer-hint"><span class="sparkle-small">✧</span> Nexa pode cometer erros. Confira informações importantes.</div><div class="composer-actions"><button type="button" class="tool-btn" id="clearButton" title="Limpar campo" aria-label="Limpar campo">⌫</button><button type="submit" class="send-btn" id="sendButton" aria-label="Enviar mensagem"><span>Enviar</span><b>↑</b></button></div></div>

@@ -12,7 +12,7 @@
   let recognition = null;
   let listening = false;
   let restarting = false;
-  let lastSpokenMessage = '';
+  let lastSpokenMessage = '';\n  let wakeArmed = false;
   const activationPattern = /^ok[\s,;:.-]+artur(?:\s*[,;:.-]\s*|\s+|$)/i;
 
   function setStatus(message, active = false) {
@@ -46,16 +46,19 @@
     const phrase = transcript.trim();
     if (!phrase) return;
     const match = phrase.match(activationPattern);
-    if (!match) {
-      setStatus('Aguardando ativação. Comece com: ok Artur.');
-      return;
+    let command = phrase;
+    if (match) {
+      command = phrase.slice(match[0].length).trim();
+      if (!command) {
+        wakeArmed = true;
+        setStatus('Ativação reconhecida. Faça sua pergunta agora.', true);
+        speak('Pode perguntar.');
+        return;
+      }
+    } else if (wakeArmed) {
+      command = phrase;
     }
-    const command = phrase.slice(match[0].length).trim();
-    if (!command) {
-      setStatus('Ativação reconhecida. Diga agora seu comando começando com ok Artur.');
-      speak('Ativação reconhecida. Qual é o seu comando?');
-      return;
-    }
+    wakeArmed = false;
     if (/^(parar|encerrar|desligar escuta)$/i.test(command)) {
       stopListening();
       speak('Escuta encerrada.');
@@ -63,7 +66,7 @@
     }
     input.value = command;
     input.dispatchEvent(new Event('input', { bubbles: true }));
-    setStatus('Comando recebido. Processando sua pergunta…', true);
+    setStatus('Pergunta recebida. Processando…', true);
     form.requestSubmit();
   }
 
@@ -84,7 +87,7 @@
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
 
-    recognition.onstart = () => setStatus('Escutando. Diga “ok Artur” antes do comando.', true);
+    recognition.onstart = () => setStatus('Escutando. Faça uma pergunta ou comece com “ok Artur”.', true);
     recognition.onresult = event => {
       for (let i = event.resultIndex; i < event.results.length; i += 1) {
         if (event.results[i].isFinal) handleTranscript(event.results[i][0].transcript);
@@ -129,7 +132,7 @@
     lastSpokenMessage = text;
     if (listening) {
       speak(text);
-      setStatus('Resposta falada. Escutando o próximo comando “ok Artur”.', true);
+      setStatus('Resposta falada. Pode fazer outra pergunta diretamente.', true);
     }
   });
   const messages = document.querySelector('#messages');

@@ -143,3 +143,12 @@ body{color:var(--nx-ink);background:radial-gradient(ellipse at 55% 12%,#0b315b55
  .composer-hint{max-width:55%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+/* Compatibilidade: restaura os elementos da nova tela inicial em celulares. */
+@media(max-width:760px){
+  .welcome-kicker{display:flex!important}
+  .welcome h1{display:block!important}
+  .welcome-sub{display:block!important}
+  .prompt-grid{display:grid!important}
+}

@@ -30,3 +30,40 @@
 @media(max-width:760px){.hud-layout{grid-template-columns:1fr 1.25fr;gap:9px;min-height:0;padding:8px 0 12px}.hud-core-wrap{grid-column:1/-1;grid-row:1;margin-bottom:8px}.hud-core{width:min(56vw,210px)}.hud-left,.hud-right{grid-row:2}.hud-panel{padding:10px 9px}.hud-panel>strong{font-size:12px}.hud-stat span,.hud-protocol{font-size:7px}.hud-topline strong{font-size:14px}.hud-bottomline{font-size:6px;letter-spacing:1px}.welcome-kicker{margin-top:19px}}
 @media(max-width:390px){.hud-layout{grid-template-columns:1fr 1fr}.hud-core{width:min(62vw,190px)}.hud-panel{padding:9px 8px}.hud-panel-label{font-size:6px}.hud-protocol{line-height:1.35}.hud-bottomline{flex-wrap:wrap;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.hud-ring,.hud-core:after,.hud-meter i,.hud-pulse{animation:none!important}}
+
+
+/* Mobile command-center refinement */
+@media(max-width:760px){
+  .content{padding:20px 13px 12px}
+  .welcome{width:100%;max-width:100%;padding:0}
+  .hud-topline{margin-bottom:8px;align-items:flex-start}
+  .hud-topline strong{font-size:13px;letter-spacing:1.5px}
+  .hud-eyebrow{font-size:7px;letter-spacing:1.2px}
+  .hud-clock{font-size:7px;padding-top:3px}
+  .hud-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:4px 0 8px}
+  .hud-core-wrap{grid-column:1/-1;grid-row:1;gap:7px;margin:0 0 4px}
+  .hud-core{width:min(42vw,158px)}
+  .hud-core-caption{font-size:9px}
+  .hud-core-caption span{font-size:6px}
+  .hud-core-status{font-size:6px;letter-spacing:1px}
+  .hud-column{gap:8px}
+  .hud-panel{padding:9px 8px;min-height:82px}
+  .hud-panel-label{font-size:6px;letter-spacing:1px;margin-bottom:6px}
+  .hud-panel>strong{font-size:11px}
+  .hud-panel small{font-size:7px;line-height:1.35}
+  .hud-stat{padding-top:5px;margin-top:5px}
+  .hud-stat strong{font-size:10px}
+  .hud-stat span,.hud-protocol{font-size:6px}
+  .hud-protocol{margin-top:6px}
+  .hud-meter{height:13px;margin-top:7px}
+  .hud-bottomline{padding:7px 1px;font-size:5px;letter-spacing:.8px}
+  .welcome-kicker,.welcome h1,.welcome-sub,.prompt-grid,.welcome-foot{display:none!important}
+  .voice-console{margin-top:8px}
+}
+@media(max-width:390px){
+  .content{padding-left:10px;padding-right:10px}
+  .hud-core{width:min(40vw,145px)}
+  .hud-panel{min-height:76px;padding:8px 7px}
+  .hud-topline strong{font-size:12px}
+  .hud-bottomline{font-size:4.8px}
+}

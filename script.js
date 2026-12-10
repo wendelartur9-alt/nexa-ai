@@ -152,7 +152,8 @@
     if (!node) return;
     const now = new Date();
     node.textContent = now.toLocaleString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).toUpperCase();
-    const dateNode = document.querySelector('#ccDate');\n    if (dateNode) dateNode.textContent = now.toLocaleDateString('pt-BR').toUpperCase() + ' // LOCAL';
+    const dateNode = document.querySelector('#ccDate');
+    if (dateNode) dateNode.textContent = now.toLocaleDateString('pt-BR').toUpperCase() + ' // LOCAL';
   }
   updateHudDateTime();
   window.setInterval(updateHudDateTime, 30000);

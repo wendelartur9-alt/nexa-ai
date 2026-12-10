@@ -105,7 +105,7 @@
       article.querySelectorAll('.copy-code').forEach(button => button.addEventListener('click', () => copyText(button.closest('.code-block').querySelector('code').textContent)));
       els.messages.append(article);
     });
-    requestAnimationFrame(() => { els.messages.scrollTop = els.messages.scrollHeight; els.content.scrollTop = els.content.scrollHeight; });
+    requestAnimationFrame(() => { els.messages.scrollTop = els.messages.scrollHeight; });
   }
   function renderUtility() {
     if (state.view === 'library') {

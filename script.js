@@ -147,16 +147,6 @@
     }
     return null;
   }
-  function updateHudDateTime() {
-    const node = document.querySelector('#hudDateTime');
-    if (!node) return;
-    const now = new Date();
-    node.textContent = now.toLocaleString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).toUpperCase();
-    const dateNode = document.querySelector('#ccDate');
-    if (dateNode) dateNode.textContent = now.toLocaleDateString('pt-BR').toUpperCase() + ' // LOCAL';
-  }
-  updateHudDateTime();
-  window.setInterval(updateHudDateTime, 30000);
   const AI_PROVIDER = {
     mode: AI_ENDPOINT ? 'cloudflare-worker' : 'demo',
     async reply(messages) {

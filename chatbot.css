@@ -836,3 +836,11 @@ body{background:#030914}
  .composer textarea{min-height:34px!important}
 }
 @media(prefers-reduced-motion:reduce){.welcome-hero.cockpit:before{animation:none!important}}
+
+/* NEXA // CHAT NO PONTO DE LEITURA DO HUD */
+.content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit{height:clamp(390px,58vh,560px)!important;min-height:390px!important;max-height:560px!important;grid-template-rows:17px minmax(100px,1fr) 20px minmax(190px,30vh)!important;gap:4px 9px!important}
+.content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit .chat-view{grid-column:1/-1!important;grid-row:4!important;display:flex!important;width:100%!important;max-width:none!important;min-height:190px!important;height:100%!important;margin:0!important;padding:0!important;flex:1 1 auto!important}
+.content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit .cockpit-bottomline{display:none!important}
+.content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit .chat-channel-bar{flex-basis:25px!important}
+@media(max-height:760px) and (min-width:761px){.content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit{height:clamp(360px,62vh,470px)!important;min-height:360px!important;grid-template-rows:15px minmax(90px,1fr) 18px minmax(170px,27vh)!important}}
+@media(max-width:760px){.content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit{height:clamp(370px,58vh,510px)!important;min-height:370px!important;max-height:510px!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:14px 90px 18px minmax(190px,1fr)!important;gap:3px!important;padding:5px!important}.content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit .chat-view{grid-column:1/-1!important;grid-row:4!important;min-height:190px!important}}

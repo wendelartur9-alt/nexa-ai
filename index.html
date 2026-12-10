@@ -39,26 +39,49 @@
       </header>
       <section class="content" id="content">
         <section class="welcome" id="welcome">
-          <div class="welcome-hero">
-            <div class="welcome-copy">
-              <div class="welcome-kicker"><i></i> NEXA AI <span>·</span> INTELLIGENCE STUDIO</div>
-              <h1>Uma nova forma<br>de <span>pensar além.</span></h1>
-              <p class="welcome-sub">Seu espaço para explorar ideias, aprender, criar e resolver desafios — uma conversa de cada vez.</p>
-              <div class="welcome-status"><span class="status-pulse"></span> SISTEMA PRONTO <b>·</b> CHAT EM MODO DEMONSTRAÇÃO</div>
-            </div>
-            <div class="welcome-visual" aria-label="Símbolo gráfico da Nexa AI">
-              <div class="visual-grid"></div><div class="visual-ring ring-one"></div><div class="visual-ring ring-two"></div><div class="visual-ring ring-three"></div>
-              <div class="visual-core"><span>N</span></div><i class="visual-node node-one"></i><i class="visual-node node-two"></i><i class="visual-node node-three"></i>
-              <div class="visual-caption">NEXA <small>NEURAL INTERFACE</small></div>
-            </div>
+          <div class="command-strip">
+            <div class="command-brand"><span class="command-mark">N</span><span>NEXA <b>INTELLIGENCE</b></span></div>
+            <div class="command-state"><i></i> SISTEMA OPERACIONAL <span>•</span> NÚCLEO ONLINE</div>
+            <div class="command-time" id="localClock">LOCAL / BR</div>
           </div>
-          <div class="welcome-divider"><span>COMECE UMA CONVERSA</span><i></i></div>
+          <div class="welcome-hero">
+            <div class="hero-scan"></div><div class="hero-grid"></div>
+            <div class="hero-copy">
+              <div class="welcome-kicker"><i></i> INTERFACE DE INTELIGÊNCIA ARTIFICIAL <span> / 001</span></div>
+              <h1>O futuro responde<br><span>à sua curiosidade.</span></h1>
+              <p class="welcome-sub">Uma central de comando para pensar, aprender, criar e transformar ideias em realidade.</p>
+              <div class="hero-actions">
+                <button class="hero-start" id="startChatButton" type="button"><span>＋</span> INICIAR CONVERSA <b>↗</b></button>
+                <div class="hero-secure"><i></i><span>CONEXÃO LOCAL<br><b>SESSÃO PRIVADA</b></span></div>
+              </div>
+              <div class="hero-coordinates"><span>NX / CORE 01</span><span>LATÊNCIA <b>—</b></span><span>PROTOCOLO <b>NEURAL</b></span></div>
+            </div>
+            <div class="welcome-visual" aria-label="Núcleo holográfico da Nexa AI">
+              <div class="visual-halo"></div><div class="visual-grid"></div>
+              <div class="visual-cross cross-x"></div><div class="visual-cross cross-y"></div>
+              <div class="visual-ring ring-one"></div><div class="visual-ring ring-two"></div><div class="visual-ring ring-three"></div>
+              <div class="visual-ring ring-four"></div><div class="visual-arc arc-one"></div><div class="visual-arc arc-two"></div>
+              <div class="visual-core"><span>N</span><small>NX-01</small></div>
+              <i class="visual-node node-one"></i><i class="visual-node node-two"></i><i class="visual-node node-three"></i>
+              <div class="orbit-label label-top">NEURAL ENGINE <b>01</b></div><div class="orbit-label label-side">CORE<br><b>ACTIVE</b></div>
+              <div class="visual-caption">NEXA <small>COGNITIVE SYSTEM</small></div>
+            </div>
+            <div class="hero-index">01 <span>/</span> 04</div>
+          </div>
+          <div class="telemetry-grid">
+            <article class="telemetry-card"><div class="telemetry-head"><span>01 / NÚCLEO</span><i></i></div><strong>NX<span>·</span>01</strong><small>INTERFACE PRINCIPAL</small><div class="telemetry-line"><i style="width:86%"></i></div></article>
+            <article class="telemetry-card"><div class="telemetry-head"><span>02 / SISTEMA</span><i></i></div><strong>READY</strong><small>AMBIENTE OPERACIONAL</small><div class="telemetry-line"><i style="width:72%"></i></div></article>
+            <article class="telemetry-card"><div class="telemetry-head"><span>03 / INTELIGÊNCIA</span><i class="amber"></i></div><strong>DEMO</strong><small>MODELO EXTERNO NÃO CONECTADO</small><div class="telemetry-line amber-line"><i style="width:34%"></i></div></article>
+            <article class="telemetry-card telemetry-note"><div class="telemetry-head"><span>04 / DIRETRIZ</span><span>NX.AI</span></div><p>Grandes ideias começam com uma pergunta.</p><small>AGUARDANDO ENTRADA DO USUÁRIO</small></article>
+          </div>
+          <div class="welcome-divider"><span>SELECIONE UM PROTOCOLO</span><i></i></div>
           <div class="prompt-grid">
             <button class="prompt-card" data-prompt="Explique um conceito de programação passo a passo, com um exemplo simples."><span class="prompt-icon purple">⌘</span><strong>Aprender programação</strong><small>Entenda conceitos com clareza</small><span class="card-arrow">↗</span></button>
             <button class="prompt-card" data-prompt="Ajude-me a transformar uma ideia em um projeto, dividindo o trabalho em etapas."><span class="prompt-icon blue">⌁</span><strong>Criar um projeto</strong><small>Da ideia ao primeiro protótipo</small><span class="card-arrow">↗</span></button>
             <button class="prompt-card" data-prompt="Ajude-me a organizar minhas tarefas e prioridades desta semana."><span class="prompt-icon pink">✳</span><strong>Organizar ideias</strong><small>Planeje com foco e simplicidade</small><span class="card-arrow">↗</span></button>
             <button class="prompt-card" data-prompt="Revise este código e explique possíveis melhorias de qualidade e segurança."><span class="prompt-icon green">⌬</span><strong>Revisar um código</strong><small>Encontre melhorias no projeto</small><span class="card-arrow">↗</span></button>
           </div>
+          <div class="system-footer"><span>SECURE INTERFACE / NX-01</span><span>DESIGNED FOR CURIOSITY</span><span>PERSONAL INTELLIGENCE SYSTEM</span></div>
         </section>
         <section class="chat-view hidden" id="chatView"><div class="messages" id="messages" aria-live="polite"></div></section>
         <section class="utility-view hidden" id="utilityView"></section>

@@ -9,7 +9,7 @@
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./chatbot.css?v=8">
+  <link rel="stylesheet" href="./chatbot.css?v=9">
 </head>
 <body>
   <div class="app-shell">
@@ -82,7 +82,10 @@
           </div>
 
         </section>
-        <section class="chat-view hidden" id="chatView"><div class="messages" id="messages" aria-live="polite"></div></section>
+        <section class="chat-view hidden" id="chatView" aria-label="Conversa com a Nexa">
+          <div class="chat-channel-bar"><span><i></i> NEXA / CONVERSATION CHANNEL</span><b>CANAL SEGURO <em>•</em> SESSÃO ATIVA</b><small>NX-01</small></div>
+          <div class="messages" id="messages" aria-live="polite"></div>
+        </section>
         <section class="utility-view hidden" id="utilityView"></section>
       <footer class="composer-wrap" id="composerWrap">
         <form class="composer" id="chatForm">

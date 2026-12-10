@@ -42,27 +42,30 @@
         <div class="top-actions"><button class="icon-btn chat-action hidden" id="exportButton" aria-label="Exportar conversa" title="Exportar conversa">↓</button><button class="icon-btn chat-action hidden" id="clearConversationButton" aria-label="Limpar conversa" title="Limpar conversa">⌫</button><div class="mode-pill"><i></i> <span>DEMO</span></div><button class="icon-btn" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">☼</button><button class="install-btn hidden" id="installButton">↓ Instalar</button></div>
       </header>
       <section class="content" id="content">
-        <section class="welcome" id="welcome">
-          <div class="hud-topline">
-            <div><span class="hud-eyebrow">NEXA AI / CENTRAL DE COMANDO</span><strong>SISTEMA <em>PRONTO</em></strong></div>
-            <div class="hud-clock"><span class="hud-pulse"></span><span id="hudDateTime">DATA LOCAL</span></div>
+        <section class="command-center" aria-label="Central de comando Nexa AI">
+          <div class="cc-heading">
+            <div><span class="cc-eyebrow">NEXA AI // SISTEMA DE ASSISTÊNCIA</span><h2>CENTRAL DE <b>COMANDO</b></h2></div>
+            <div class="cc-live"><i></i><span>INTERFACE ATIVA</span></div>
           </div>
-          <div class="hud-layout" aria-label="Painel futurista da Nexa AI">
-            <aside class="hud-column hud-left">
-              <div class="hud-panel"><span class="hud-panel-label">MÓDULO DE VOZ</span><strong>OK ARTUR</strong><small>Palavra de ativação</small><span class="hud-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-              <div class="hud-panel"><span class="hud-panel-label">NÚCLEO DE SISTEMA</span><div class="hud-stat"><strong>01</strong><span>ASSISTENTE</span></div><div class="hud-stat"><strong>02</strong><span>INTERFACE</span></div><div class="hud-stat"><strong>03</strong><span>COMUNICAÇÃO</span></div></div>
+          <div class="cc-stage">
+            <aside class="cc-side cc-side-left">
+              <article class="cc-module"><span class="cc-label">01 / VOICE INPUT</span><strong>OK ARTUR</strong><small>Ativação por voz disponível</small><div class="cc-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+              <article class="cc-module"><span class="cc-label">02 / LOCAL TIME</span><strong id="hudDateTime">--:--</strong><small>Relógio do dispositivo</small></article>
             </aside>
-            <div class="hud-core-wrap">
-              <div class="hud-core-caption">NEXA <span>NEURAL INTERFACE</span></div>
-              <div class="hud-core" aria-hidden="true"><div class="hud-ring ring-one"></div><div class="hud-ring ring-two"></div><div class="hud-ring ring-three"></div><div class="hud-crosshair"></div><div class="hud-core-center"><span>N</span></div><i class="hud-node node-a"></i><i class="hud-node node-b"></i><i class="hud-node node-c"></i></div>
-              <div class="hud-core-status"><span></span> CENTRAL DE COMANDO</div>
+            <div class="cc-reactor" aria-label="Núcleo visual da Nexa AI">
+              <div class="cc-reactor-grid"></div><div class="cc-orbit cc-orbit-a"></div><div class="cc-orbit cc-orbit-b"></div><div class="cc-orbit cc-orbit-c"></div>
+              <div class="cc-scan"></div><div class="cc-core"><span>N</span></div><span class="cc-point cc-point-a"></span><span class="cc-point cc-point-b"></span><span class="cc-point cc-point-c"></span>
+              <div class="cc-reactor-name">NEXA <small>NEURAL CORE</small></div>
             </div>
-            <aside class="hud-column hud-right">
-              <div class="hud-panel"><span class="hud-panel-label">INTELIGÊNCIA</span><strong>IA EXTERNA</strong><small>Conexão ainda não configurada</small><small>Modo local até conectar o servidor</small></div>
-              <div class="hud-panel"><span class="hud-panel-label">PROTOCOLOS</span><div class="hud-protocol"><i></i> Ativação por voz</div><div class="hud-protocol"><i></i> Resposta em português</div><div class="hud-protocol"><i></i> Confirmação de ações</div></div>
+            <aside class="cc-side cc-side-right">
+              <article class="cc-module"><span class="cc-label">03 / AI ENGINE</span><strong id="ccEngineStatus">LOCAL MODE</strong><small>Servidor externo ainda não conectado</small><div class="cc-meter"><i></i></div></article>
+              <article class="cc-module"><span class="cc-label">04 / SYSTEM STATUS</span><div class="cc-status-row"><i></i> Interface pronta</div><div class="cc-status-row"><i></i> Voz experimental</div><div class="cc-status-row"><i></i> Histórico local</div></article>
             </aside>
           </div>
-          <div class="hud-bottomline"><span>SECURE INTERFACE</span><span>VOICE FIRST</span><span>PERSONAL AI SYSTEM</span></div>
+          <div class="cc-telemetry"><span>SYS.MONITOR <b>STANDBY</b></span><span>VOICE CHANNEL <b>READY</b></span><span>LOCAL STORAGE <b>ENABLED</b></span><span id="ccDate">PT-BR // LOCAL</span></div>
+        </section>
+        <section class="welcome" id="welcome">
+
           <div class="welcome-kicker"><span class="sparkle">✧</span> UM NOVO JEITO DE PENSAR</div>
           <h1>Ideias extraordinárias<br><span>começam aqui.</span></h1>
           <p class="welcome-sub">Seu espaço para explorar possibilidades, resolver problemas<br class="desktop-break"> e transformar pensamentos em realidade.</p>

@@ -133,14 +133,24 @@
     if (/\?\s*$/.test(text)) return `Ótima pergunta. Para responder com clareza, vale separar o problema em partes.\n\n**Minha sugestão:** primeiro identifique o objetivo, depois reúna as informações necessárias e compare as alternativas com critérios claros.\n\nSe você me disser um pouco mais sobre o contexto, posso ajudar a estruturar os próximos passos.\n\n*Aviso: estou no modo demonstração. Esta resposta é produzida localmente por regras, não por inteligência artificial generativa.*`;
     return `Entendi sua mensagem: **“${text.slice(0,260)}${text.length > 260 ? '…' : ''}”**\n\nPosso ajudar a organizar essa ideia em etapas, explicar conceitos ou revisar um plano. Para avançarmos, tente incluir o objetivo, o contexto e o resultado que espera.\n\n*Você está usando o modo demonstração do Nexa AI. Nenhum modelo de IA externo está conectado.*`;
   }
+  const AI_ENDPOINT = String(window.NEXA_AI_CONFIG?.endpoint || '').trim();
   const AI_PROVIDER = {
-    mode: 'demo',
+    mode: AI_ENDPOINT ? 'cloudflare-worker' : 'demo',
     async reply(messages) {
-      if (this.mode === 'demo') return getDemoResponse(messages.at(-1).content, messages);
-      // Integração futura: enviar para um backend próprio, nunca diretamente para uma API com segredo no navegador.
-      const response = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({messages}) });
-      if (!response.ok) throw new Error(response.status === 429 ? 'Limite de utilização atingido.' : 'Não foi possível conectar ao assistente.');
-      const data = await response.json(); if (typeof data.reply !== 'string') throw new Error('Resposta inválida do servidor.'); return data.reply;
+      if (!AI_ENDPOINT) return getDemoResponse(messages.at(-1).content, messages);
+      const response = await fetch(AI_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: messages.slice(-12) })
+      });
+      if (!response.ok) {
+        if (response.status === 429) throw new Error('Limite gratuito temporário atingido. Tente novamente mais tarde.');
+        if (response.status === 403) throw new Error('A origem deste site não está autorizada pelo servidor.');
+        throw new Error('Não foi possível conectar à IA. Verifique se o servidor está publicado.');
+      }
+      const data = await response.json();
+      if (typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('O servidor retornou uma resposta inválida.');
+      return data.reply;
     }
   };
   async function sendMessage() {

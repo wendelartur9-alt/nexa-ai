@@ -134,10 +134,34 @@
     return `Entendi sua mensagem: **“${text.slice(0,260)}${text.length > 260 ? '…' : ''}”**\n\nPosso ajudar a organizar essa ideia em etapas, explicar conceitos ou revisar um plano. Para avançarmos, tente incluir o objetivo, o contexto e o resultado que espera.\n\n*Você está usando o modo demonstração do Nexa AI. Nenhum modelo de IA externo está conectado.*`;
   }
   const AI_ENDPOINT = String(window.NEXA_AI_CONFIG?.endpoint || '').trim();
+  function getLocalUtilityResponse(text) {
+    const normalized = text.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR');
+    if (/\\b(data de hoje|que dia e hoje|qual (e )?a data|hoje e que dia|data atual)\\b/.test(normalized)) {
+      const today = new Date();
+      const date = today.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+      return `Hoje é ${date}. Essa informação foi obtida pela data local do seu dispositivo.\\n\\n*Resposta do calendário local da Nexa AI.*`;
+    }
+    if (/\\b(horas|que horas sao|horario atual|hora agora)\\b/.test(normalized)) {
+      const time = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      return `Agora são ${time}, conforme o relógio local do seu dispositivo.`;
+    }
+    return null;
+  }
+  function updateHudDateTime() {
+    const node = document.querySelector('#hudDateTime');
+    if (!node) return;
+    const now = new Date();
+    node.textContent = now.toLocaleString('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).toUpperCase();
+  }
+  updateHudDateTime();
+  window.setInterval(updateHudDateTime, 30000);
   const AI_PROVIDER = {
     mode: AI_ENDPOINT ? 'cloudflare-worker' : 'demo',
     async reply(messages) {
-      if (!AI_ENDPOINT) return getDemoResponse(messages.at(-1).content, messages);
+      const lastMessage = messages.at(-1).content;
+      const localAnswer = getLocalUtilityResponse(lastMessage);
+      if (localAnswer) return localAnswer;
+      if (!AI_ENDPOINT) return getDemoResponse(lastMessage, messages);
       const response = await fetch(AI_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

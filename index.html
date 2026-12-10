@@ -39,6 +39,67 @@
       </header>
       <section class="content" id="content">
         <section class="welcome" id="welcome">
+          <div class="command-strip hidden">
+            <div class="command-brand"><span class="command-mark">N</span><span>NEXA <b>INTELLIGENCE</b></span></div>
+            <div class="command-state"><i></i> SISTEMA OPERACIONAL <span>•</span> NÚCLEO ONLINE</div>
+            <div class="command-time" id="localClock">LOCAL / BR</div>
+          </div>
+          <div class="welcome-hero">
+            <div class="hero-scan"></div><div class="hero-grid"></div>
+            <div class="hero-copy" aria-hidden="true"></div>
+            <div class="welcome-visual" aria-label="Núcleo holográfico da Nexa AI">
+              <div class="visual-halo"></div><div class="visual-grid"></div>
+              <div class="visual-cross cross-x"></div><div class="visual-cross cross-y"></div>
+              <div class="visual-ring ring-one"></div><div class="visual-ring ring-two"></div><div class="visual-ring ring-three"></div>
+              <div class="visual-ring ring-four"></div><div class="visual-arc arc-one"></div><div class="visual-arc arc-two"></div>
+              <div class="visual-core"><span>N</span><small>NX-01</small></div>
+              <i class="visual-node node-one"></i><i class="visual-node node-two"></i><i class="visual-node node-three"></i>
+              <div class="orbit-label label-top">NEURAL ENGINE <b>01</b></div><div class="orbit-label label-side">CORE<br><b>ACTIVE</b></div>
+              <div class="visual-caption">NEXA <small>COGNITIVE SYSTEM</small></div>
+            </div>
+            <div class="hero-index">01 <span>/</span> 04</div>
+          </div>
+
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="Nexa AI — seu espaço inteligente para ideias, estudos e criação.">
+  <title>Nexa AI — Seu espaço inteligente</title>
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./chatbot.css?v=3">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <div class="brand-row">
+        <div class="brand-mark"><span>N</span><i></i></div>
+        <div class="brand-copy"><strong>Nexa<span>AI</span></strong><small>INTELLIGENCE STUDIO</small></div>
+        <button class="icon-btn mobile-only" id="closeSidebar" aria-label="Fechar menu">✕</button>
+      </div>
+      <button class="new-chat" id="newChat"><span class="plus">＋</span> Nova conversa <kbd>⌘ K</kbd></button>
+      <div class="sidebar-label">SEU ASSISTENTE</div>
+      <nav class="main-nav"><button class="nav-item active" data-view="chat"><span class="nav-icon">✧</span> Chat Nexa <span class="nav-dot"></span></button></nav>
+      <div class="history-head"><span class="sidebar-label">RECENTES</span><button class="tiny-icon" id="searchToggle" aria-label="Pesquisar conversas">⌕</button></div>
+      <input class="history-search hidden" id="historySearch" placeholder="Buscar conversas..." aria-label="Buscar conversas">
+      <div class="history-list" id="historyList"></div>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><div class="plan-orb">✦</div><div><strong>Chat Nexa</strong><small>Assistente em evolução</small></div><span class="live-dot"></span></div>
+        <button class="profile-row" id="settingsButton"><div class="avatar">W</div><div class="profile-info"><strong>Seu espaço</strong><small>Configurações</small></div><span class="more">•••</span></button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="top-left"><button class="icon-btn menu-trigger" id="openSidebar" aria-label="Abrir menu">☰</button><div class="breadcrumb"><span>Nexa AI</span><b>/</b><strong id="topTitle">Assistente</strong></div></div>
+        <div class="top-actions"><button class="icon-btn chat-action hidden" id="exportButton" aria-label="Exportar conversa" title="Exportar conversa">↓</button><button class="icon-btn chat-action hidden" id="clearConversationButton" aria-label="Limpar conversa" title="Limpar conversa">⌫</button><div class="mode-pill"><i></i> <span>DEMO</span></div><button class="icon-btn" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">☼</button><button class="install-btn hidden" id="installButton">↓ Instalar</button></div>
+      </header>
+      <section class="content" id="content">
+        <section class="welcome" id="welcome">
           <div class="command-strip">
             <div class="command-brand"><span class="command-mark">N</span><span>NEXA <b>INTELLIGENCE</b></span></div>
             <div class="command-state"><i></i> SISTEMA OPERACIONAL <span>•</span> NÚCLEO ONLINE</div>
@@ -46,16 +107,7 @@
           </div>
           <div class="welcome-hero">
             <div class="hero-scan"></div><div class="hero-grid"></div>
-            <div class="hero-copy">
-              <div class="welcome-kicker"><i></i> INTERFACE DE INTELIGÊNCIA ARTIFICIAL <span> / 001</span></div>
-              <h1>O futuro responde<br><span>à sua curiosidade.</span></h1>
-              <p class="welcome-sub">Uma central de comando para pensar, aprender, criar e transformar ideias em realidade.</p>
-              <div class="hero-actions">
-                <button class="hero-start" id="startChatButton" type="button"><span>＋</span> INICIAR CONVERSA <b>↗</b></button>
-                <div class="hero-secure"><i></i><span>CONEXÃO LOCAL<br><b>SESSÃO PRIVADA</b></span></div>
-              </div>
-              <div class="hero-coordinates"><span>NX / CORE 01</span><span>LATÊNCIA <b>—</b></span><span>PROTOCOLO <b>NEURAL</b></span></div>
-            </div>
+            <div class="hero-copy" aria-hidden="true"></div>
             <div class="welcome-visual" aria-label="Núcleo holográfico da Nexa AI">
               <div class="visual-halo"></div><div class="visual-grid"></div>
               <div class="visual-cross cross-x"></div><div class="visual-cross cross-y"></div>
@@ -85,7 +137,6 @@
         </section>
         <section class="chat-view hidden" id="chatView"><div class="messages" id="messages" aria-live="polite"></div></section>
         <section class="utility-view hidden" id="utilityView"></section>
-      </section>
       <footer class="composer-wrap" id="composerWrap">
         <form class="composer" id="chatForm">
           <textarea id="messageInput" rows="1" placeholder="Pergunte qualquer coisa ao Nexa..." aria-label="Escreva sua mensagem"></textarea>
@@ -93,6 +144,8 @@
         </form>
         <div class="footer-note">NEXA AI <span>•</span> UM ESPAÇO PARA IR ALÉM</div>
       </footer>
+      </section>
+
     </main>
   </div>
   <div class="toast-region" id="toastRegion" aria-live="polite"></div>

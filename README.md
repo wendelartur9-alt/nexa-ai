@@ -14,7 +14,6 @@ Assistente web demonstrativo focado em chat, desenvolvido em HTML, CSS e JavaScr
 - Exportar conversas em Markdown.
 - Biblioteca de respostas e área Explorar ideias.
 - Tema escuro/claro, layout responsivo e menu mobile.
-- Leitura falada das respostas enquanto a escuta estiver ativa.
 
 > **Importante:** o modo padrão é uma demonstração local baseada em regras. Não é um modelo generativo de IA e não envia mensagens a um serviço externo. Para obter respostas de IA reais, conecte um backend seguro.
 

@@ -222,6 +222,12 @@
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').then(registration => { registration.addEventListener('updatefound', () => toast('Uma atualização do Nexa AI está disponível.')); }).catch(error => console.warn('Falha ao registrar Service Worker:', error)));
   }
+  const localClock = $('#localClock');
+  function updateLocalClock() {
+    if (localClock) localClock.textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+  updateLocalClock();
+  window.setInterval(updateLocalClock, 1000);
   loadState(); render();
   if (!state.conversations.length) { /* boas-vindas: nenhuma conversa é criada até a primeira mensagem */ }
 })();

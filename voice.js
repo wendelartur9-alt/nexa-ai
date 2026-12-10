@@ -48,7 +48,6 @@
     const match = phrase.match(activationPattern);
     if (!match) {
       setStatus('Aguardando ativação. Comece com: ok Artur.');
-      speak('Aguardando ativação. Por favor, comece com: ok Artur.');
       return;
     }
     const command = phrase.slice(match[0].length).trim();
@@ -64,7 +63,7 @@
     }
     input.value = command;
     input.dispatchEvent(new Event('input', { bubbles: true }));
-    setStatus('Comando recebido. Processando no modo demonstração…', true);
+    setStatus('Comando recebido. Processando sua pergunta…', true);
     form.requestSubmit();
   }
 

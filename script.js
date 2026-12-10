@@ -135,15 +135,15 @@
   }
   const AI_ENDPOINT = String(window.NEXA_AI_CONFIG?.endpoint || '').trim();
   function getLocalUtilityResponse(text) {
-    const normalized = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
-    if (/\b(data de hoje|que dia e hoje|qual (e )?a data|hoje e que dia|data atual)\b/.test(normalized)) {
+    const normalized = String(text).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
+    const asksDate = /\\b(data|dia)\\b/.test(normalized) && /\\b(hoje|agora|atual|e hoje|de hoje)\\b/.test(normalized);
+    if (asksDate || /\\b(que dia e hoje|qual a data|qual e a data|data de hoje)\\b/.test(normalized)) {
       const today = new Date();
       const date = today.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
-      return 'Hoje é ' + date + '. Essa informação foi obtida pela data local do seu dispositivo.\n\n*Resposta do calendário local da Nexa AI.*';
+      return 'Hoje é ' + date + '.';
     }
-    if (/\b(horas|que horas sao|horario atual|hora agora)\b/.test(normalized)) {
-      const time = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-      return 'Agora são ' + time + ', conforme o relógio local do seu dispositivo.';
+    if (/\\b(horas|que horas sao|horario atual|hora agora)\\b/.test(normalized)) {
+      return 'Agora são ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '.';
     }
     return null;
   }
@@ -151,7 +151,7 @@
     const node = document.querySelector('#hudDateTime');
     if (!node) return;
     const now = new Date();
-    node.textContent = now.toLocaleString('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).toUpperCase();
+    node.textContent = now.toLocaleString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).toUpperCase();\n    const dateNode = document.querySelector('#ccDate');\n    if (dateNode) dateNode.textContent = now.toLocaleDateString('pt-BR').toUpperCase() + ' // LOCAL';
   }
   updateHudDateTime();
   window.setInterval(updateHudDateTime, 30000);

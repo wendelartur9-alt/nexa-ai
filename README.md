@@ -64,7 +64,7 @@ Os caminhos relativos (`./`) foram usados para compatibilidade com URLs de proje
 
 A disponibilidade da opção depende da versão do navegador e dos critérios PWA. O Service Worker guarda a interface essencial para abrir sem conexão depois da primeira visita. **Respostas reais de IA não funcionam offline**; nesta versão, o modo demonstração pode continuar gerando respostas locais.
 
-## Comandos por voz (experimental)\n\n1. Abra a aplicação em uma URL HTTPS usando um navegador compatível, como uma versão recente do Chrome.\n2. Toque em **Ativar escuta** e permita o acesso ao microfone.\n3. Comece cada comando com **“ok Artur”** (por exemplo: “ok Artur, explique o que é HTML”).\n4. Toque em **Desligar** para encerrar a escuta. Também é possível dizer “ok Artur, parar”.\n\nO reconhecimento de voz pode depender de serviços do navegador e de conexão com a internet. A escuta só começa após uma ação explícita do usuário e pode ser interrompida pelo sistema. Nesta etapa, a voz apenas envia texto para o chat demonstrativo: não abre aplicativos, não controla o aparelho e não executa ações no sistema.\n\n## Backend gratuito em preparação
+## Backend gratuito em preparação
 
 O repositório agora inclui um backend opcional em `worker/` para Cloudflare Workers AI e o arquivo `ai-config.js` para configurar a URL do Worker. O endpoint permanece vazio por padrão, então a aplicação continua em modo demonstração até que um responsável publique o backend no plano gratuito e configure a URL pública. Consulte [worker/README.md](./worker/README.md) para os passos e limites.
 
@@ -93,10 +93,6 @@ O GitHub Pages hospeda arquivos estáticos e não executa o endpoint `/api/chat`
 - Histórico fica no armazenamento local do navegador/dispositivo; não sincroniza entre aparelhos.
 - Não foi conectado a backend nem publicado automaticamente.
 
-## Projeto Nexa AI — evolução para assistente de voz
+## Próximas etapas
 
-O plano de evolução para a experiência JARVIS está documentado em [JARVIS-ROADMAP.md](./JARVIS-ROADMAP.md).
-
-**Estado atual:** esta versão é uma demonstração web/PWA com entrada por texto e um primeiro recurso experimental de voz. O reconhecimento depende do suporte do navegador, HTTPS e permissão do microfone. As respostas continuam locais e baseadas em regras; não há IA generativa conectada. Ainda não é um APK e não possui sobreposição global nem controle de outros aplicativos ou cliente desktop.
-
-A versão web/PWA pode ser instalada em dispositivos compatíveis, mas uma sobreposição sobre outros aplicativos e o controle do sistema exigem aplicativos nativos e permissões específicas. Essas capacidades serão implementadas por etapas, sem prometer acesso irrestrito ao dispositivo.
+A prioridade atual é consolidar uma experiência de chat estável, responsiva e agradável. Recursos de voz ficam fora desta fase e só serão reconsiderados depois que o chat estiver funcionando de forma consistente.

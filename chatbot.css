@@ -307,3 +307,72 @@ html,body{height:100%;overflow:hidden}
  .content:has(.chat-view:not(.hidden)) .cockpit{height:38vh;min-height:235px}
 }
 @media(prefers-reduced-motion:reduce){.signal-bars i,.hud-wave i{animation:none!important}}
+
+
+/* NEXA HUD SCALE FIX — use the full laptop viewport; keep reactor dominant */
+.content{width:100%!important;max-width:none!important;padding:12px clamp(10px,1.5vw,24px)!important;gap:12px!important}
+.welcome{width:100%!important;max-width:none!important;margin:0!important}
+.welcome-hero.cockpit{
+ display:grid!important;
+ grid-template-columns:minmax(205px,.82fr) minmax(470px,2.2fr) minmax(205px,.82fr)!important;
+ grid-template-rows:32px minmax(0,1fr) 26px!important;
+ gap:clamp(12px,1.6vw,24px)!important;
+ width:100%!important;height:76vh!important;min-height:610px!important;max-height:860px!important;
+ margin:0!important;padding:14px clamp(14px,1.8vw,28px)!important;
+ overflow:hidden!important;border-radius:4px!important;
+}
+.welcome-hero.cockpit .cockpit-side{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:14px!important}
+.welcome-hero.cockpit .cockpit-side .hud-panel{display:block!important;padding:clamp(12px,1.2vw,18px)!important}
+.welcome-hero.cockpit .hud-heading{font-size:9px!important;padding-bottom:12px!important}
+.welcome-hero.cockpit .hud-value{font-size:clamp(28px,2.5vw,42px)!important}
+.welcome-hero.cockpit .hud-system{padding:12px 0!important}
+.welcome-hero.cockpit .hud-system b{font-size:9px!important}
+.welcome-hero.cockpit .hud-system small,.welcome-hero.cockpit .hud-panel>small{font-size:7px!important}
+.welcome-hero.cockpit .hud-foot,.welcome-hero.cockpit .telemetry-reading{font-size:8px!important}
+.welcome-hero.cockpit .telemetry-reading b{font-size:9px!important}
+.welcome-hero.cockpit .reactor-stage{display:grid!important;min-width:0!important;min-height:0!important;place-items:center!important}
+.welcome-hero.cockpit .reactor-stage .welcome-visual{width:min(100%,min(68vh,650px))!important;max-width:none!important;margin:auto!important}
+.welcome-hero.cockpit .reactor-stage .visual-core span{font-size:clamp(58px,7vw,100px)!important}
+.welcome-hero.cockpit .reactor-label{font-size:9px!important}
+.welcome-hero.cockpit .reactor-coordinate{font-size:8px!important}
+.welcome-hero.cockpit .cockpit-topline{font-size:10px!important}
+.welcome-hero.cockpit .cockpit-bottomline{font-size:8px!important}
+.content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit{
+ height:76vh!important;min-height:610px!important;grid-template-rows:32px minmax(0,1fr) 26px!important;
+}
+.content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit .cockpit-side{gap:10px!important}
+.content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit .cockpit-side .hud-panel{display:block!important;padding:clamp(10px,1vw,15px)!important}
+.content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit .reactor-stage .welcome-visual{width:min(100%,min(68vh,650px))!important}
+.content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit .reactor-coordinate{display:block!important}
+@media(max-width:1100px) and (min-width:761px){
+ .welcome-hero.cockpit{grid-template-columns:minmax(160px,.75fr) minmax(330px,1.7fr) minmax(160px,.75fr)!important;gap:9px!important}
+ .welcome-hero.cockpit .hud-panel{padding:9px!important}
+ .welcome-hero.cockpit .hud-system b{font-size:7px!important}
+}
+@media(max-width:760px){
+ .welcome-hero.cockpit{
+  height:auto!important;min-height:0!important;max-height:none!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:26px minmax(290px,64vw) auto 24px!important;
+  gap:8px!important;padding:9px 8px!important;
+ }
+ .welcome-hero.cockpit .cockpit-topline{grid-column:1/-1!important;font-size:6px!important;gap:5px!important}
+ .welcome-hero.cockpit .reactor-stage{grid-column:1/-1!important;grid-row:2!important}
+ .welcome-hero.cockpit .reactor-stage .welcome-visual{width:min(88vw,430px)!important}
+ .welcome-hero.cockpit .cockpit-left{grid-column:1!important;grid-row:3!important}
+ .welcome-hero.cockpit .cockpit-right{grid-column:2!important;grid-row:3!important}
+ .welcome-hero.cockpit .cockpit-side{gap:6px!important}
+ .welcome-hero.cockpit .cockpit-side .hud-panel{display:block!important;padding:8px!important}
+ .welcome-hero.cockpit .cockpit-side .hud-panel:nth-child(n+2){display:none!important}
+ .welcome-hero.cockpit .hud-heading{font-size:6px!important;padding-bottom:6px!important}
+ .welcome-hero.cockpit .hud-value{font-size:20px!important}
+ .welcome-hero.cockpit .hud-system{padding:6px 0!important}
+ .welcome-hero.cockpit .hud-system b{font-size:6px!important}
+ .welcome-hero.cockpit .hud-system small,.welcome-hero.cockpit .hud-panel>small{font-size:5px!important}
+ .welcome-hero.cockpit .cockpit-bottomline{grid-column:1/-1!important;grid-row:4!important;font-size:5px!important}
+ .welcome-hero.cockpit .reactor-label{font-size:6px!important}
+ .welcome-hero.cockpit .reactor-coordinate{display:none!important}
+ .content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit{height:auto!important;min-height:0!important;grid-template-rows:26px minmax(290px,64vw) auto 24px!important}
+ .content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit .reactor-stage .welcome-visual{width:min(88vw,430px)!important}
+ .content:has(.chat-view:not(.hidden)) .welcome-hero.cockpit .cockpit-side .hud-panel{display:block!important}
+}

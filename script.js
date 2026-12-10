@@ -1,4 +1,4 @@
-/* Nexa AI — interface demonstrativa. A camada de IA pode ser substituída por um backend seguro. */
+/* Nexa AI — chat com provedor generativo via backend seguro; demonstração local como fallback. */
 (() => {
   'use strict';
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -121,7 +121,7 @@
   function makeTitle(text) { return text.trim().replace(/\s+/g,' ').slice(0,42) || 'Nova conversa'; }
   function addMessage(role, content) { const conversation = activeConversation(); if (!conversation) return; conversation.messages.push({ id: uid(), role, content, createdAt: now() }); conversation.updatedAt = now(); if (role === 'user' && conversation.messages.filter(message => message.role === 'user').length === 1) conversation.title = makeTitle(content); persist(); }
 
-  // Motor demonstrativo local: não é um modelo de IA e não envia dados para servidores.
+  // Fallback demonstrativo local: usado somente enquanto não há endpoint de IA configurado.
   const demoRules = [
     {test:/\b(olá|ola|oi|bom dia|boa tarde|boa noite)\b/i, answer: name => `Olá! ✨ Sou o Nexa AI, seu assistente demonstrativo. Posso ajudar com programação, estudos, planejamento e ideias.\n\nO que você gostaria de explorar hoje?`},
     {test:/\b(html|css|javascript|js|site|website|programa|código|codigo|python)\b/i, answer: text => `Vamos trabalhar nisso com método. 💡\n\n**Uma boa abordagem é dividir o desafio em etapas:**\n1. Definir o objetivo e quem vai utilizar o projeto.\n2. Organizar a estrutura dos arquivos e componentes.\n3. Implementar uma parte por vez e testar no navegador.\n4. Revisar acessibilidade, responsividade e segurança.\n\n**Sobre sua mensagem:** ${text.slice(0,240)}\n\nSe você compartilhar o trecho de código ou explicar o resultado esperado, posso ajudar a analisar.\n\n*Modo demonstração: esta resposta é gerada por regras locais, não por um modelo de IA.*`},
@@ -135,6 +135,37 @@
     return `Entendi sua mensagem: **“${text.slice(0,260)}${text.length > 260 ? '…' : ''}”**\n\nPosso ajudar a organizar essa ideia em etapas, explicar conceitos ou revisar um plano. Para avançarmos, tente incluir o objetivo, o contexto e o resultado que espera.\n\n*Você está usando o modo demonstração do Nexa AI. Nenhum modelo de IA externo está conectado.*`;
   }
   const AI_ENDPOINT = String(window.NEXA_AI_CONFIG?.endpoint || '').trim();
+  function syncProviderStatus() {
+    const configured = Boolean(AI_ENDPOINT);
+    const modeLabel = $('.mode-pill span');
+    const modePill = $('.mode-pill');
+    if (modeLabel) modeLabel.textContent = configured ? 'IA CONFIGURADA' : 'DEMO';
+    if (modePill) {
+      modePill.classList.toggle('ai-configured', configured);
+      modePill.title = configured ? 'Endpoint de IA configurado; disponibilidade depende do servidor.' : 'Modo demonstração: respostas locais por regras.';
+    }
+    const connectionRow = $('.hud-system').find(row => row.textContent.includes('CONEXÃO IA'));
+    if (connectionRow) {
+      const detail = $('small', connectionRow);
+      const indicator = $('.system-demo, .system-on', connectionRow);
+      if (detail) detail.textContent = configured ? 'ENDPOINT CONFIGURADO' : 'MODO DEMONSTRAÇÃO';
+      if (indicator) {
+        indicator.classList.toggle('system-on', configured);
+        indicator.classList.toggle('system-demo', !configured);
+      }
+    }
+    const modelRow = $('.telemetry-reading').find(row => row.textContent.includes('MODELO'));
+    if (modelRow) {
+      const value = $('b', modelRow);
+      if (value) value.textContent = configured ? 'GLM-4.7-FLASH' : 'DEMO';
+    }
+    const responseRow = $('.protocol-row').find(row => row.textContent.includes('RESPOSTAS'));
+    if (responseRow) {
+      const value = $('b', responseRow);
+      if (value) value.textContent = configured ? 'MODELO IA' : 'DEMO';
+    }
+  }
+  syncProviderStatus();
   function getLocalUtilityResponse(text) {
     const normalized = String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
     const asksDate = /\b(data|dia)\b/.test(normalized) && /\b(hoje|agora|atual|e hoje|de hoje)\b/.test(normalized);
@@ -175,7 +206,7 @@
     if (!activeConversation()) createConversation();
     state.view = 'chat'; addMessage('user', text); els.input.value = ''; autoResize(); render();
     state.busy = true; els.send.disabled = true;
-    const typing = document.createElement('article'); typing.className = 'message assistant'; typing.innerHTML = '<div class="message-avatar">✧</div><div class="message-body"><div class="message-meta"><strong>Nexa AI</strong><span>pensando</span></div><div class="typing"><i></i><i></i><i></i></div></div>'; els.messages.append(typing); els.content.scrollTop = els.content.scrollHeight;
+    const typing = document.createElement('article'); typing.className = 'message assistant'; typing.innerHTML = '<div class="message-avatar">✧</div><div class="message-body"><div class="message-meta"><strong>Nexa AI</strong><span>pensando</span></div><div class="typing"><i></i><i></i><i></i></div></div>'; els.messages.append(typing); els.messages.scrollTop = els.messages.scrollHeight;
     try {
       const reply = await Promise.race([
         AI_PROVIDER.reply(activeConversation().messages.map(({role,content}) => ({role,content}))),

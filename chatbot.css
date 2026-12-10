@@ -1,0 +1,95 @@
+/* Nexa AI — interface de chat premium, desktop e mobile */
+:root{--bg:#070b14;--panel:#0c1422;--panel2:#101c2e;--line:rgba(102,190,235,.16);--cyan:#50d8ff;--blue:#168fd0;--text:#edf8ff;--muted:#8ca6ba}
+html,body{min-height:100%;background:var(--bg)}
+body{background:radial-gradient(ellipse at 78% 12%,#0a315033,transparent 34%),radial-gradient(ellipse at 8% 88%,#142b4a35,transparent 35%),#070b14;color:var(--text)}
+.app-shell{background:transparent}
+.sidebar{background:rgba(7,14,25,.96);border-right:1px solid rgba(80,190,235,.13);box-shadow:12px 0 40px #0003}
+.brand-mark{background:linear-gradient(145deg,#6ce8ff,#1478ba 62%,#123c70);box-shadow:0 0 28px #20bfff55}
+.brand-copy strong span{color:#65dcff}
+.new-chat{border-color:#36b9ed55;background:linear-gradient(110deg,#087eb52c,#0c31542b);color:#d9f7ff}
+.new-chat:hover{border-color:#58d9ff;box-shadow:0 0 20px #149bd52b}
+.sidebar-label{color:#63839c}
+.nav-item.active{background:#12314a;color:#9beaff}
+.nav-dot,.live-dot{background:#48e0ca;box-shadow:0 0 10px #48e0ca}
+.plan-card{background:linear-gradient(120deg,#0e2a3d,#101b2d);border-color:#1d6380}
+.main-area{background:transparent}
+.topbar{background:rgba(7,12,22,.82);border-color:var(--line);backdrop-filter:blur(22px)}
+.breadcrumb{color:#7896ad}.breadcrumb strong{color:#e5f7ff}
+.mode-pill{border-color:#3bdbbf44;color:#74e4cd;background:#0a29272b}
+.content{width:min(100%,1120px);padding:clamp(24px,4vw,54px) clamp(18px,5vw,70px) 20px;gap:24px}
+.welcome{width:100%;margin:auto 0;animation:rise .55s ease both}
+.welcome-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);align-items:center;gap:30px;min-height:330px;padding:clamp(24px,4vw,44px);overflow:hidden;border:1px solid #2589b64d;border-radius:22px;background:linear-gradient(118deg,#0b1a2b 0%,#0b2033 48%,#0a1425 100%);box-shadow:0 24px 70px #0005,inset 0 1px #ffffff0a}
+.welcome-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#39caff0a 65%,transparent);pointer-events:none}
+.welcome-copy{position:relative;z-index:2;max-width:550px}
+.welcome-kicker{display:flex;align-items:center;gap:9px;margin:0 0 24px;color:#75c9e9;font-size:9px;font-weight:800;letter-spacing:2px}
+.welcome-kicker i,.status-pulse{width:7px;height:7px;border-radius:50%;background:#48e0ca;box-shadow:0 0 12px #48e0ca}
+.welcome-kicker span{color:#416c86}
+.welcome h1{margin:0;color:#f0faff;font:800 clamp(35px,5vw,58px)/1.08 Manrope,sans-serif;letter-spacing:-2.5px}
+.welcome h1 span{background:linear-gradient(95deg,#65e2ff,#45a9ee 60%,#9aabff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.welcome-sub{max-width:475px;margin:18px 0 25px;color:#a4bdce;font-size:13px;line-height:1.8}
+.welcome-status{display:flex;align-items:center;gap:9px;color:#79a8c0;font-size:8px;font-weight:800;letter-spacing:1.2px;flex-wrap:wrap}
+.welcome-status b{color:#3c7694}
+.welcome-visual{position:relative;justify-self:center;width:min(100%,290px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#0c4262 0%,#0a2941 44%,#081727 69%,transparent 70%);filter:drop-shadow(0 0 35px #0d9dd344)}
+.visual-grid{position:absolute;inset:20%;border-radius:50%;background:linear-gradient(90deg,transparent 49.7%,#5bdcff35 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#5bdcff35 50%,transparent 50.3%)}
+.visual-ring{position:absolute;border:1px solid #43cfff66;border-radius:50%;box-shadow:0 0 16px #0ca6e533}
+.ring-one{inset:4%;border-top:2px solid #8beaff;animation:spin 15s linear infinite}
+.ring-two{inset:14%;border-style:dashed;animation:spin 24s linear infinite reverse}
+.ring-three{inset:25%;border-color:#6ee6ff88}
+.visual-core{position:relative;z-index:2;width:36%;aspect-ratio:1;border:2px solid #c5f6ff;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#d9fbff,#1ba9dd 40%,#073451 80%);box-shadow:0 0 24px #48d8ff,0 0 65px #148bca77,inset 0 0 15px white}
+.visual-core span{font:800 clamp(35px,5vw,52px) Manrope;color:white;text-shadow:0 0 15px white}
+.visual-node{position:absolute;width:8px;height:8px;border-radius:50%;background:#c7f8ff;box-shadow:0 0 14px #45d7ff}
+.node-one{top:13%;left:29%}.node-two{right:9%;top:54%}.node-three{bottom:15%;left:32%}
+.visual-caption{position:absolute;bottom:-4px;color:#b7edff;font-size:9px;font-weight:800;letter-spacing:3px;white-space:nowrap}
+.visual-caption small{margin-left:8px;color:#679bb5;font-size:7px;letter-spacing:1.4px}
+.welcome-divider{display:flex;align-items:center;gap:14px;margin:27px 0 14px;color:#6b94ad;font-size:8px;font-weight:800;letter-spacing:1.8px}
+.welcome-divider i{height:1px;flex:1;background:linear-gradient(90deg,#28617e66,transparent)}
+.prompt-grid{max-width:none;gap:12px}
+.prompt-card{min-height:86px;border:1px solid #39728c42;border-radius:13px;background:linear-gradient(140deg,#0e1c2c,#0b1422);grid-template-rows:22px 18px;box-shadow:inset 0 1px #ffffff06}
+.prompt-card:before{background:radial-gradient(circle at 0 0,#29c5ff18,transparent 72%)}
+.prompt-card:hover{border-color:#45c9f477;box-shadow:0 12px 35px #0004,0 0 18px #19a9df14}
+.prompt-card strong{color:#d9eff9;font-size:11px}.prompt-card small{color:#829fb2;font-size:9px}
+.prompt-icon{background:#12354a;color:#75dcff}
+.chat-view{display:flex;flex:1;min-height:0}
+.messages{width:100%;max-width:820px;margin:0 auto;gap:24px}
+.message-avatar{background:linear-gradient(145deg,#55ddff,#167bb7);box-shadow:0 0 18px #19b7ed33}
+.message.user .message-avatar{background:#172e46;color:#a8dfff}
+.message-text{font-size:13px;line-height:1.85;color:#d0e3ef}
+.message-text strong{color:#f2fbff}
+.message.user .message-text{background:linear-gradient(140deg,#102a40,#132238);border-color:#3e9ecb4d}
+.message-meta strong{color:#d7effb}
+.composer-wrap{width:min(100%,1000px);padding:0 clamp(18px,5vw,60px) calc(16px + env(safe-area-inset-bottom))}
+.composer{border:1px solid #2d8dbb66;border-radius:17px;background:linear-gradient(145deg,#101e30,#0b1523);box-shadow:0 18px 55px #0005,0 0 25px #1689c21a,inset 0 1px #ffffff0a}
+.composer:focus-within{border-color:#54d8ff;box-shadow:0 0 0 3px #29b9ed15,0 18px 55px #0005}
+.composer textarea{color:#effaff;font-size:13px}.composer textarea::placeholder{color:#7192a8}
+.composer-hint{color:#7898ac}.sparkle-small{color:#5edbff}
+.send-btn{background:linear-gradient(110deg,#159ed1,#256fc3);box-shadow:0 4px 17px #168fd044}
+.footer-note{color:#52738b}
+.settings-dialog{background:#0d1a2a;color:#eaf7ff;border:1px solid #3c8db0;border-radius:18px}
+.settings-dialog .dialog-head h2,.settings-dialog .setting-row strong{color:#eaf7ff}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+ .topbar{height:58px;padding:0 13px}.content{padding:16px 13px 12px;gap:14px}
+ .welcome{margin:0 auto;width:100%}
+ .welcome-hero{grid-template-columns:1fr;gap:12px;min-height:0;padding:21px 18px 17px;border-radius:17px}
+ .welcome-copy{order:1}.welcome-kicker{font-size:7px;letter-spacing:1.4px;margin-bottom:16px}
+ .welcome h1{font-size:clamp(32px,9vw,43px);letter-spacing:-1.8px}
+ .welcome-sub{font-size:11px;line-height:1.65;margin:12px 0 15px}
+ .welcome-status{font-size:6px;letter-spacing:.8px;gap:6px}
+ .welcome-visual{order:2;width:min(48vw,175px);margin:8px auto 10px}
+ .visual-caption{font-size:7px;letter-spacing:2px}.visual-caption small{font-size:5px}
+ .welcome-divider{margin:17px 0 10px;font-size:7px}
+ .prompt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .prompt-card{min-height:76px;padding:10px 8px;grid-template-columns:25px minmax(0,1fr);grid-template-rows:20px 18px;column-gap:7px}
+ .prompt-icon{width:24px;height:24px;font-size:13px}.prompt-card strong{font-size:9px}.prompt-card small{font-size:7px}
+ .composer-wrap{padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+ .composer{padding:10px 10px 8px}.composer textarea{font-size:12px;min-height:30px}
+ .composer-hint{font-size:7px;max-width:62%}.footer-note{font-size:6px;margin-top:8px}
+ .messages{gap:17px;padding-bottom:18px}.message-text{font-size:12px}
+}
+@media(max-width:380px){
+ .welcome-hero{padding:17px 13px}.welcome-visual{width:min(44vw,150px)}
+ .prompt-card{grid-template-columns:22px minmax(0,1fr);padding:8px 6px;column-gap:5px}
+ .prompt-icon{width:21px;height:21px}.prompt-card strong{font-size:8px}.prompt-card small{font-size:6px}
+ .composer-hint{max-width:55%}
+}
+@media(prefers-reduced-motion:reduce){.ring-one,.ring-two{animation:none}}

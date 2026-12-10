@@ -1,6 +1,6 @@
 /* Cache offline da interface. Atualize CACHE_VERSION quando publicar uma nova versão. */
-const CACHE_VERSION = 'nexa-ai-shell-v25';
-const APP_SHELL = ['./', './index.html', './style.css', './chatbot.css?v=14', './script.js', './ai-config.js', './manifest.json', './icons/icon.svg'];
+const CACHE_VERSION = 'nexa-ai-shell-v26';
+const APP_SHELL = ['./', './index.html', './style.css', './chatbot.css?v=15', './script.js', './ai-config.js', './manifest.json', './icons/icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_VERSION).then(async cache => { await Promise.allSettled(APP_SHELL.map(asset => cache.add(asset))); }).then(() => self.skipWaiting()));
 });

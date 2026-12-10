@@ -12,7 +12,8 @@
   let recognition = null;
   let listening = false;
   let restarting = false;
-  let lastSpokenMessage = '';\n  let wakeArmed = false;
+  let lastSpokenMessage = '';
+  let wakeArmed = false;
   const activationPattern = /^ok[\s,;:.-]+artur(?:\s*[,;:.-]\s*|\s+|$)/i;
 
   function setStatus(message, active = false) {

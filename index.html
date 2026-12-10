@@ -8,7 +8,8 @@
   <title>Nexa AI — Seu espaço inteligente</title>
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./style.css">\n  <link rel="stylesheet" href="./voice.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./voice.css">
 </head>
 <body>
   <div class="app-shell">
@@ -43,8 +44,8 @@
       <section class="content" id="content">
         <section class="welcome" id="welcome">
           <div class="hud-topline">
-            <div><span class="hud-eyebrow">NEXA AI / CENTRAL DE COMANDO</span><strong>SISTEMA <em>ONLINE</em></strong></div>
-            <div class="hud-clock"><span class="hud-pulse"></span> INTERFACE ATIVA</div>
+            <div><span class="hud-eyebrow">NEXA AI / CENTRAL DE COMANDO</span><strong>SISTEMA <em>PRONTO</em></strong></div>
+            <div class="hud-clock"><span class="hud-pulse"></span><span id="hudDateTime">DATA LOCAL</span></div>
           </div>
           <div class="hud-layout" aria-label="Painel futurista da Nexa AI">
             <aside class="hud-column hud-left">
@@ -54,10 +55,10 @@
             <div class="hud-core-wrap">
               <div class="hud-core-caption">NEXA <span>NEURAL INTERFACE</span></div>
               <div class="hud-core" aria-hidden="true"><div class="hud-ring ring-one"></div><div class="hud-ring ring-two"></div><div class="hud-ring ring-three"></div><div class="hud-crosshair"></div><div class="hud-core-center"><span>N</span></div><i class="hud-node node-a"></i><i class="hud-node node-b"></i><i class="hud-node node-c"></i></div>
-              <div class="hud-core-status"><span></span> AGUARDANDO COMANDO DE VOZ</div>
+              <div class="hud-core-status"><span></span> CENTRAL DE COMANDO</div>
             </div>
             <aside class="hud-column hud-right">
-              <div class="hud-panel"><span class="hud-panel-label">INTELIGÊNCIA</span><strong>GLM / AI</strong><small>Backend em configuração</small><div class="hud-progress"><i></i></div></div>
+              <div class="hud-panel"><span class="hud-panel-label">INTELIGÊNCIA</span><strong>IA EXTERNA</strong><small>Conexão ainda não configurada</small><small>Modo local até conectar o servidor</small></div>
               <div class="hud-panel"><span class="hud-panel-label">PROTOCOLOS</span><div class="hud-protocol"><i></i> Ativação por voz</div><div class="hud-protocol"><i></i> Resposta em português</div><div class="hud-protocol"><i></i> Confirmação de ações</div></div>
             </aside>
           </div>
@@ -93,6 +94,7 @@
   <div class="toast-region" id="toastRegion" aria-live="polite"></div>
   <dialog class="settings-dialog" id="settingsDialog"><div class="dialog-head"><div><span class="eyebrow">PERSONALIZE</span><h2>Configurações</h2></div><button class="icon-btn" id="closeSettings" aria-label="Fechar">✕</button></div><div class="setting-row"><div><strong>Aparência</strong><small>Escolha o visual do Nexa</small></div><select id="themeSelect"><option value="dark">Escuro</option><option value="light">Claro</option></select></div><div class="setting-row"><div><strong>Modo de resposta</strong><small>Experiência local demonstrativa</small></div><span class="status-tag">DEMO</span></div><div class="setting-row"><div><strong>Privacidade</strong><small>Conversas ficam salvas neste navegador</small></div><span class="status-tag">LOCAL</span></div><div class="dialog-foot">Nexa AI · Versão 1.0.0</div></dialog>
   <script src="./ai-config.js" defer></script>
-  <script src="./script.js" defer></script>\n  <script src="./voice.js" defer></script>
+  <script src="./script.js" defer></script>
+  <script src="./voice.js" defer></script>
 </body>
 </html>

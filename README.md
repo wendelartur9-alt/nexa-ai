@@ -9,13 +9,13 @@ Assistente web demonstrativo focado em chat, desenvolvido em HTML, CSS e JavaScr
 - Conversas locais com histórico persistente em `localStorage`.
 - Criar, selecionar, renomear e excluir conversas.
 - Busca no histórico.
-- Respostas demonstrativas locais com contexto da conversa.
+- Respostas demonstrativas locais quando o endpoint de IA não está configurado; quando configurado, o chat chama um modelo generativo pelo backend seguro.
 - Copiar respostas e blocos de código.
 - Exportar conversas em Markdown.
 - Biblioteca de respostas e área Explorar ideias.
 - Tema escuro/claro, layout responsivo e menu mobile.
 
-> **Importante:** o modo padrão é uma demonstração local baseada em regras. Não é um modelo generativo de IA e não envia mensagens a um serviço externo. Para obter respostas de IA reais, conecte um backend seguro.
+> **Importante:** sem endpoint configurado, o Nexa permanece em modo demonstração. Com o Worker publicado e configurado, as mensagens são respondidas por um modelo generativo real.
 
 ## Estrutura
 
@@ -63,9 +63,9 @@ Os caminhos relativos (`./`) foram usados para compatibilidade com URLs de proje
 
 A disponibilidade da opção depende da versão do navegador e dos critérios PWA. O Service Worker guarda a interface essencial para abrir sem conexão depois da primeira visita. **Respostas reais de IA não funcionam offline**; nesta versão, o modo demonstração pode continuar gerando respostas locais.
 
-## Backend gratuito em preparação
+## Backend de IA generativa
 
-O repositório agora inclui um backend opcional em `worker/` para Cloudflare Workers AI e o arquivo `ai-config.js` para configurar a URL do Worker. O endpoint permanece vazio por padrão, então a aplicação continua em modo demonstração até que um responsável publique o backend no plano gratuito e configure a URL pública. Consulte [worker/README.md](./worker/README.md) para os passos e limites.
+O repositório inclui um backend em `worker/` para Cloudflare Workers AI e o arquivo `ai-config.js` para configurar a URL do Worker. O endpoint permanece vazio por padrão. Um responsável adulto precisa administrar a conta Cloudflare, publicar o Worker no plano gratuito, configurar rate limiting e inserir a URL pública em `ai-config.js`. Consulte [worker/README.md](./worker/README.md) para os passos e limites.
 
 ## Integração futura com IA real
 
@@ -88,7 +88,7 @@ O GitHub Pages hospeda arquivos estáticos e não executa o endpoint `/api/chat`
 
 ## Limitações conhecidas
 
-- As respostas são regras demonstrativas, não IA real.
+- Sem endpoint configurado, as respostas são demonstrativas. Com o endpoint configurado e publicado, o chat usa o modelo GLM-4.7-Flash.
 - Histórico fica no armazenamento local do navegador/dispositivo; não sincroniza entre aparelhos.
 - Não foi conectado a backend nem publicado automaticamente.
 

@@ -15,6 +15,8 @@
   const now = () => new Date().toISOString();
   const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
+  const startChatButton = $('#startChatButton');
+  if (startChatButton) startChatButton.addEventListener('click', () => { createConversation(); });
   function loadState() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');

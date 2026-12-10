@@ -139,11 +139,11 @@
     if (/\b(data de hoje|que dia e hoje|qual (e )?a data|hoje e que dia|data atual)\b/.test(normalized)) {
       const today = new Date();
       const date = today.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
-      return \`Hoje é \${date}. Essa informação foi obtida pela data local do seu dispositivo.\n\n*Resposta do calendário local da Nexa AI.*\`;
+      return 'Hoje é ' + date + '. Essa informação foi obtida pela data local do seu dispositivo.\n\n*Resposta do calendário local da Nexa AI.*';
     }
     if (/\b(horas|que horas sao|horario atual|hora agora)\b/.test(normalized)) {
       const time = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-      return \`Agora são \${time}, conforme o relógio local do seu dispositivo.\`;
+      return 'Agora são ' + time + ', conforme o relógio local do seu dispositivo.';
     }
     return null;
   }

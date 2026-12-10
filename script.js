@@ -151,7 +151,8 @@
     const node = document.querySelector('#hudDateTime');
     if (!node) return;
     const now = new Date();
-    node.textContent = now.toLocaleString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).toUpperCase();\n    const dateNode = document.querySelector('#ccDate');\n    if (dateNode) dateNode.textContent = now.toLocaleDateString('pt-BR').toUpperCase() + ' // LOCAL';
+    node.textContent = now.toLocaleString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).toUpperCase();
+    const dateNode = document.querySelector('#ccDate');\n    if (dateNode) dateNode.textContent = now.toLocaleDateString('pt-BR').toUpperCase() + ' // LOCAL';
   }
   updateHudDateTime();
   window.setInterval(updateHudDateTime, 30000);
@@ -184,7 +185,10 @@
     state.busy = true; els.send.disabled = true;
     const typing = document.createElement('article'); typing.className = 'message assistant'; typing.innerHTML = '<div class="message-avatar">✧</div><div class="message-body"><div class="message-meta"><strong>Nexa AI</strong><span>pensando</span></div><div class="typing"><i></i><i></i><i></i></div></div>'; els.messages.append(typing); els.content.scrollTop = els.content.scrollHeight;
     try {
-      const reply = await AI_PROVIDER.reply(activeConversation().messages.map(({role,content}) => ({role,content})));
+      const reply = await Promise.race([
+        AI_PROVIDER.reply(activeConversation().messages.map(({role,content}) => ({role,content}))),
+        new Promise((_, reject) => window.setTimeout(() => reject(new Error('A resposta demorou mais que o esperado. Tente novamente.')), 12000))
+      ]);
       typing.remove(); addMessage('assistant', reply); render();
     } catch (error) { typing.remove(); addMessage('assistant', `Não consegui concluir sua solicitação. ${error.message}\n\nVerifique sua conexão e tente novamente.`); render(); }
     finally { state.busy = false; els.send.disabled = false; els.input.focus(); }

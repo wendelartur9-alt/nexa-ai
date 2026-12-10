@@ -13,7 +13,7 @@
   let listening = false;
   let restarting = false;
   let lastSpokenMessage = '';
-  const activationPattern = /^ok\s+artur(?:\s*[,;:.-]\s*|\s+|$)/i;
+  const activationPattern = /^ok[\s,;:.-]+artur(?:\s*[,;:.-]\s*|\s+|$)/i;
 
   function setStatus(message, active = false) {
     status.textContent = message;

@@ -1,8 +1,10 @@
 # Nexa AI
 
-Assistente web demonstrativo em HTML, CSS e JavaScript puro, preparado como PWA para publicação gratuita no GitHub Pages.
+Assistente web demonstrativo focado em chat, desenvolvido em HTML, CSS e JavaScript puro, preparado como PWA para publicação gratuita no GitHub Pages.
 
 ## O que funciona nesta versão
+
+- Interface de chat responsiva, sem recursos de voz nesta fase.
 
 - Conversas locais com histórico persistente em `localStorage`.
 - Criar, selecionar, renomear e excluir conversas.
@@ -12,7 +14,7 @@ Assistente web demonstrativo em HTML, CSS e JavaScript puro, preparado como PWA 
 - Exportar conversas em Markdown.
 - Biblioteca de respostas e área Explorar ideias.
 - Tema escuro/claro, layout responsivo e menu mobile.
-- Manifest e Service Worker para cache da interface.\n- Painel experimental de voz com reconhecimento em português (quando suportado pelo navegador).\n- Frase de ativação obrigatória “ok Artur” antes de cada comando.\n- Leitura falada das respostas enquanto a escuta estiver ativa.
+- Leitura falada das respostas enquanto a escuta estiver ativa.
 
 > **Importante:** o modo padrão é uma demonstração local baseada em regras. Não é um modelo generativo de IA e não envia mensagens a um serviço externo. Para obter respostas de IA reais, conecte um backend seguro.
 

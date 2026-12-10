@@ -1,33 +1,47 @@
-# Backend gratuito da Nexa AI (Cloudflare Workers AI)
+# Backend da Nexa AI — Cloudflare Workers AI
 
-Este backend mantém a inferência e a integração com o modelo fora do GitHub Pages. O frontend nunca recebe token secreto.
+Este backend conecta o chat do GitHub Pages a um modelo generativo real. A inferência acontece no servidor; o navegador não recebe tokens secretos.
 
-## Modelo e limite gratuito
+## Modelo
 
 - Modelo: `@cf/zai-org/glm-4.7-flash`.
-- Workers AI oferece uma alocação gratuita publicada de 10.000 Neurons por dia no plano Workers Free. O consumo depende do modelo e dos pedidos; ao atingir o limite, as chamadas podem falhar até a renovação diária.
-- Não selecione um plano pago nem habilite cobrança. Alguns modelos exigem plano pago; este projeto usa o modelo listado como disponível no plano Free.
-- Confira os termos e a elegibilidade da conta antes de ativar. O titular da conta deve ser um responsável adulto, se exigido pelas condições do serviço.
+- O catálogo oficial descreve o modelo como multilíngue, voltado a diálogo e instruções, com janela de contexto de 131.072 tokens.
+- A documentação de preços informa uma alocação Workers AI Free de 10.000 Neurons por dia. O consumo varia conforme os pedidos e os modelos; ao atingir limites, novas chamadas podem falhar. Confira sempre o painel e os termos atuais.
+- Não habilite plano pago, créditos pré-pagos ou cobrança para esta configuração.
 
-## Publicação
+## Antes de publicar
 
-1. Um responsável adulto deve criar/administrar a conta Cloudflare e confirmar que o plano continua como **Workers Free**.
-2. Instale Node.js e Wrangler em um computador, conforme a documentação oficial da Cloudflare.
-3. Na pasta `worker`, execute `npx wrangler login` e depois `npx wrangler deploy`.
-4. O arquivo `wrangler.toml` já declara a ligação `AI`; confirme no painel que o binding Workers AI está ativo.
-5. A URL publicada terá formato semelhante a `https://nexa-ai-api.<sua-conta>.workers.dev/api/chat`.
-6. Copie somente essa URL pública para `endpoint` em `ai-config.js`. Nunca copie tokens, chaves ou credenciais para esse arquivo ou para o GitHub.
+Como o desenvolvedor do projeto é menor de idade, um responsável adulto deve criar e administrar a conta Cloudflare, revisar os termos e supervisionar a configuração. Não tente contornar verificações ou requisitos de idade.
 
-## Proteções incluídas
+O repositório não contém credenciais. O Worker usa o binding `AI` configurado em `wrangler.toml`.
 
-- CORS restrito ao site GitHub Pages deste projeto.
+## Publicação (com supervisão do responsável)
+
+1. O responsável confirma no painel que a conta está no plano Workers Free e que Workers AI está disponível.
+2. Instala Node.js e Wrangler seguindo a documentação oficial.
+3. Abre um terminal na pasta `worker`.
+4. Executa `npx wrangler login` e autoriza a conta do responsável.
+5. Executa `npx wrangler deploy`.
+6. Copia a URL `workers.dev` publicada e acrescenta `/api/chat`.
+7. Coloca essa URL em `endpoint` no arquivo `ai-config.js`, sem adicionar tokens ou chaves.
+
+O endpoint esperado tem formato semelhante a `https://nexa-ai-api.<subdominio>.workers.dev/api/chat`. O endereço real será fornecido pela Cloudflare após o deploy.
+
+## Proteções e limites
+
+- CORS permite somente a origem do GitHub Pages deste projeto.
 - Apenas POST JSON na rota `/api/chat`.
-- Limites de tamanho e quantidade de mensagens.
-- Limite básico por IP por instância; isso não substitui uma regra de rate limiting no painel Cloudflare.
-- Respostas sem cache e mensagens de sistema definidas no servidor.
+- Limites de tamanho, quantidade e conteúdo das mensagens.
+- Limite de melhor esforço por IP em cada instância do Worker. Ele não é global nem substitui proteção no painel.
+- **Antes de deixar o endpoint público, o responsável precisa configurar uma regra de rate limiting no painel Cloudflare**, monitorar consumo e confirmar que não existe cobrança habilitada.
+- Respostas sem cache; o servidor não registra o conteúdo das conversas por código próprio.
 
-Antes de disponibilizar o endpoint publicamente, o responsável deve configurar uma regra adicional de rate limiting no painel Cloudflare e monitorar o consumo diário. CORS não impede chamadas feitas por scripts externos.
+CORS não impede chamadas feitas por scripts externos. Não publique o endpoint sem a regra adicional de rate limiting.
 
 ## Privacidade
 
-As mensagens enviadas ao Worker são processadas pelo serviço de IA da Cloudflare. Não envie senhas, dados pessoais sensíveis ou informações privadas. O plano gratuito e as condições do provedor podem mudar; confira a documentação oficial antes de usar.
+As mensagens enviadas ao Worker são processadas pela infraestrutura Workers AI. Não envie senhas, documentos, endereço, dados escolares privados ou outras informações sensíveis. Consulte a política de privacidade e os termos atuais do provedor antes de ativar.
+
+## Testes locais
+
+A inferência Workers AI é executada na infraestrutura Cloudflare, mesmo durante testes locais autenticados. Isso pode consumir a cota da conta. O responsável deve revisar limites e custos antes de executar testes.

@@ -135,14 +135,14 @@
   }
   const AI_ENDPOINT = String(window.NEXA_AI_CONFIG?.endpoint || '').trim();
   function getLocalUtilityResponse(text) {
-    const normalized = String(text).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
-    const asksDate = /\\b(data|dia)\\b/.test(normalized) && /\\b(hoje|agora|atual|e hoje|de hoje)\\b/.test(normalized);
-    if (asksDate || /\\b(que dia e hoje|qual a data|qual e a data|data de hoje)\\b/.test(normalized)) {
+    const normalized = String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
+    const asksDate = /\b(data|dia)\b/.test(normalized) && /\b(hoje|agora|atual|e hoje|de hoje)\b/.test(normalized);
+    if (asksDate || /\b(que dia e hoje|qual a data|qual e a data|data de hoje)\b/.test(normalized)) {
       const today = new Date();
       const date = today.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
       return 'Hoje é ' + date + '.';
     }
-    if (/\\b(horas|que horas sao|horario atual|hora agora)\\b/.test(normalized)) {
+    if (/\b(horas|que horas sao|horario atual|hora agora)\b/.test(normalized)) {
       return 'Agora são ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '.';
     }
     return null;

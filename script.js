@@ -70,7 +70,7 @@
     renderHistory();
     const conversation = activeConversation();
     const isChat = state.view === 'chat';
-    els.welcome.classList.toggle('hidden', !isChat || Boolean(conversation?.messages.length));
+    els.welcome.classList.toggle('hidden', !isChat);
     els.chat.classList.toggle('hidden', !isChat || !conversation?.messages.length);
     els.utility.classList.toggle('hidden', isChat);
     els.composer.classList.toggle('hidden', !isChat);
@@ -129,7 +129,6 @@
     {test:/\b(plano|planejar|organizar|rotina|projeto|ideia)\b/i, answer: text => `Boa ideia. Vamos tirar isso do campo das possibilidades e transformar em ação. 🚀\n\n**Estrutura inicial:**\n1. **Objetivo:** defina o resultado que deseja alcançar.\n2. **Prioridades:** escolha as três tarefas mais importantes.\n3. **Execução:** divida cada tarefa em passos pequenos.\n4. **Revisão:** acompanhe o que funcionou e ajuste o plano.\n\n**Ponto de partida:** ${text.slice(0,220)}\n\n*Este é um exemplo de resposta local do modo demonstração.*`}
   ];
   async function getDemoResponse(text, history) {
-    await new Promise(resolve => setTimeout(resolve, 650 + Math.random() * 650));
     const rule = demoRules.find(item => item.test.test(text));
     if (rule) return rule.answer(text);
     if (/\?\s*$/.test(text)) return `Ótima pergunta. Para responder com clareza, vale separar o problema em partes.\n\n**Minha sugestão:** primeiro identifique o objetivo, depois reúna as informações necessárias e compare as alternativas com critérios claros.\n\nSe você me disser um pouco mais sobre o contexto, posso ajudar a estruturar os próximos passos.\n\n*Aviso: estou no modo demonstração. Esta resposta é produzida localmente por regras, não por inteligência artificial generativa.*`;
